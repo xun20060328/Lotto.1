@@ -21,10 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import tw.edu.pu.csim.tcyang.lotto.ui.theme.LottoTheme
-
 import androidx.compose.runtime.setValue // 引入 setValue
 import androidx.compose.ui.platform.LocalContext
-
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,23 +42,22 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Play(modifier: Modifier = Modifier) {
-    //var lucky = (1..100).random()
+    val context = LocalContext.current // 正確的方式是使用 LocalContext.current
     var lucky by remember {
         mutableStateOf((1..100).random())
     }
 
-    val context = LocalContext.current // 取得當前 Context
-
-    Column (modifier = modifier
-        .fillMaxSize()
-        .clickable {
-            Toast.makeText(context, "螢幕觸控(楊子青)", Toast.LENGTH_SHORT).show()
-        },
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .clickable {
+                Toast.makeText(context, "螢幕觸控(宋佳勳)", Toast.LENGTH_SHORT).show() // 更改名字為 宋佳勳
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
-        ){
+    ) {
         Text(
-            text = "樂透數字(1-100)為 $lucky"
+            text = "樂透數字(1-100)為 $lucky, 由宋佳勳製作"
         )
 
         Button(
@@ -69,7 +66,5 @@ fun Play(modifier: Modifier = Modifier) {
             Text("重新產生樂透碼")
         }
     }
-
-
-
 }
+
